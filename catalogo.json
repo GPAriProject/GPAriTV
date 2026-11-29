@@ -2,12 +2,20 @@
 {
   "proyecto": "GPAriTV",
   "creadores": "GP y Ari",
-  "version": 1,
+  "version": 2,
   "idioma_preferido": "es-419",
   "actualizacion_automatica": true,
   "categorias": {
     "tv_en_vivo": [],
-    "peliculas": [],
+    "peliculas": [
+      {
+        "id": "prueba-remota-001",
+        "titulo": "Sintel - Actualizacion GitHub",
+        "anio": "2010",
+        "descripcion": "Primera actualizacion remota de GPAriTV. Blender Foundation - CC BY 3.0.",
+        "url": "https://s.fastmotion.io/1752fa30-009a-47a0-a5fd-bdf19fcb77f5/playlist.m3u8"
+      }
+    ],
     "series": [],
     "infantil": [],
     "anime": [],
