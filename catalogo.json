@@ -2,7 +2,7 @@
 {
   "proyecto": "GPAriTV",
   "creadores": "GP y Ari",
-  "version": 4,
+  "version": 5,
   "idioma_preferido": "es-419",
   "actualizacion_automatica": true,
   "categorias": {
@@ -20,7 +20,7 @@
         "titulo": "Elephants Dream",
         "anio": "2006",
         "descripcion": "Cortometraje de ciencia ficcion. Blender Foundation - CC BY.",
-        "url": "https://video.blender.org/static/webseed/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4"
+        "url": "https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov"
       }
     ],
     "series": [],
