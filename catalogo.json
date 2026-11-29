@@ -1,8 +1,7 @@
-
 {
   "proyecto": "GPAriTV",
   "creadores": "GP y Ari",
-  "version": 6,
+  "version": 7,
   "idioma_preferido": "es-419",
   "actualizacion_automatica": true,
   "categorias": {
@@ -10,7 +9,7 @@
     "peliculas": [
       {
         "id": "prueba-remota-001",
-        "titulo": "Sintel - Actualizacion GitHub",
+        "titulo": "Sintel",
         "anio": "2010",
         "descripcion": "Blender Foundation - CC BY 3.0.",
         "url": "https://s.fastmotion.io/1752fa30-009a-47a0-a5fd-bdf19fcb77f5/playlist.m3u8"
@@ -21,27 +20,6 @@
         "anio": "2006",
         "descripcion": "Cortometraje de ciencia ficcion. Blender Foundation - CC BY 2.5.",
         "url": "https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov"
-      },
-      {
-        "id": "agent-327-2017",
-        "titulo": "Agent 327",
-        "anio": "2017",
-        "descripcion": "Accion y espionaje. Blender Studio.",
-        "url": "https://video.blender.org/static/webseed/264ff760-803e-430e-8d81-15648e904183-720.mp4"
-      },
-      {
-        "id": "cosmos-2015",
-        "titulo": "Cosmos Laundromat",
-        "anio": "2015",
-        "descripcion": "Fantasia para publico adulto. Blender Institute - CC BY 3.0.",
-        "url": "https://video.blender.org/static/webseed/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4"
-      },
-      {
-        "id": "coffee-run-2020",
-        "titulo": "Coffee Run",
-        "anio": "2020",
-        "descripcion": "Animacion y recuerdos de una relacion. Blender Studio - CC BY 3.0.",
-        "url": "https://video.blender.org/static/webseed/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4"
       }
     ],
     "series": [],
@@ -52,27 +30,6 @@
         "anio": "2008",
         "descripcion": "Aventuras de un simpatico conejo. Sin dialogos. Blender Foundation - CC BY 3.0.",
         "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        "id": "spring-2019",
-        "titulo": "Spring",
-        "anio": "2019",
-        "descripcion": "Una joven pastora y su perro viven una aventura fantastica. Sin dialogos. Recomendado desde 6 anios.",
-        "url": "https://video.blender.org/static/webseed/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4"
-      },
-      {
-        "id": "caminandes-2-2013",
-        "titulo": "Caminandes - Gran Dillama",
-        "anio": "2013",
-        "descripcion": "Las divertidas aventuras de Koro. Blender Institute.",
-        "url": "https://video.blender.org/static/webseed/fb70d459-48d2-4db5-adba-813c84f9200a-720.mp4"
-      },
-      {
-        "id": "caminandes-3-2016",
-        "titulo": "Caminandes - Llamigos",
-        "anio": "2016",
-        "descripcion": "Una divertida aventura en la Patagonia. Blender Studio.",
-        "url": "https://video.blender.org/static/webseed/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4"
       }
     ],
     "anime": [],
