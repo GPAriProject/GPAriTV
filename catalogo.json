@@ -1,0 +1,16 @@
+
+{
+  "proyecto": "GPAriTV",
+  "creadores": "GP y Ari",
+  "version": 1,
+  "idioma_preferido": "es-419",
+  "actualizacion_automatica": true,
+  "categorias": {
+    "tv_en_vivo": [],
+    "peliculas": [],
+    "series": [],
+    "infantil": [],
+    "anime": [],
+    "documentales": []
+  }
+}
