@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>GPAriTV Móvil</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: #081525;
+  color: #F5F8FF;
+  font-family: Arial, sans-serif;
+}
+.panel {
+  max-width: 450px;
+  margin: 30px auto;
+  background: #142D48;
+  padding: 25px;
+  border-radius: 22px;
+  border: 1px solid #25C7C9;
+}
+h1 {
+  color: #25C7C9;
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+.mascotas {
+  font-size: 48px;
+  text-align: center;
+}
+.subtitulo {
+  text-align: center;
+  color: #B8C8DF;
+  margin-bottom: 30px;
+}
+label {
+  display: block;
+  margin-top: 20px;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  background: #081525;
+  color: white;
+  border: 1px solid #25C7C9;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  background: #25C7C9;
+  color: #081525;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+}
+#estado {
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+footer {
+  text-align: center;
+  color: #D4A574;
+  margin-top: 30px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<main class="panel">
+  <div class="mascotas">🐶 🦫</div>
+  <h1>GPAriTV</h1>
+  <p class="subtitulo">Tu espacio de entretenimiento</p>
+
+  <h2>Agregar lista M3U</h2>
+
+  <form id="formulario">
+    <label for="nombre">Nombre de la lista</label>
+    <input id="nombre" type="text"
+      placeholder="Mis canales favoritos"
+      maxlength="100" required>
+
+    <label for="url">Dirección M3U</label>
+    <input id="url" type="url"
+      placeholder="https://..."
+      maxlength="4096"
+      autocomplete="off" required>
+
+    <button id="enviar" type="submit">
+      Enviar a mi televisión
+    </button>
+  </form>
+
+  <p id="estado" role="status" aria-live="polite"></p>
+
+  <footer>GP 🐶 + Ari 🦫 = GPAriTV ❤️</footer>
+</main>
+
+<script>
+const servidor =
+  "https://kofxmaiczopbxhruxrhn.supabase.co";
+
+const clavePublica =
+  "sb_publishable_v4DUGuyDcE7IypOJ-JUX5A_PI8ODVy2";
+
+const parametros = new URLSearchParams(
+  window.location.hash.substring(1)
+);
+
+const token = parametros.get("token");
+
+const estado = document.getElementById("estado");
+const boton = document.getElementById("enviar");
+const formulario = document.getElementById("formulario");
+
+const tokenValido = token &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
+
+if (!tokenValido) {
+  estado.textContent =
+    "Escanea el código QR de tu televisión para comenzar.";
+  boton.disabled = true;
+} else {
+  estado.textContent =
+    "Código recibido. Introduce los datos de tu lista.";
+  history.replaceState(null, "", location.pathname);
+}
+
+formulario.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (!tokenValido) return;
+
+  const nombre =
+    document.getElementById("nombre").value.trim();
+
+  const url =
+    document.getElementById("url").value.trim();
+
+  if (!nombre || !/^https:\/\/\S+$/i.test(url)) {
+    estado.textContent =
+      "Introduce un nombre y una dirección HTTPS válida.";
+    return;
+  }
+
+  boton.disabled = true;
+  estado.textContent = "Enviando lista...";
+
+  try {
+    const respuesta = await fetch(
+      servidor + "/rest/v1/rpc/gparitv_send_list",
+      {
+        method: "POST",
+        headers: {
+          "apikey": clavePublica,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_token: token,
+          p_name: nombre,
+          p_url: url
+        })
+      }
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("Error de conexión");
+    }
+
+    const resultado = await respuesta.json();
+
+    if (resultado === true) {
+      estado.textContent =
+        "¡Lista enviada correctamente! Revisa tu televisión.";
+      estado.style.color = "#25C7C9";
+      formulario.reset();
+    } else {
+      estado.textContent =
+        "Código vencido, utilizado o datos incorrectos. Genera un nuevo QR si es necesario.";
+      boton.disabled = false;
+    }
+
+  } catch (error) {
+    estado.textContent =
+      "No se pudo confirmar el envío. Revisa tu televisión antes de intentarlo nuevamente.";
+    boton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
